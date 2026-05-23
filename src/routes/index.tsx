@@ -1,26 +1,312 @@
 import { createFileRoute } from "@tanstack/react-router";
+import aegisImg from "@/assets/project-aegis.jpg";
+import cryptosImg from "@/assets/project-cryptos.jpg";
 
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Portfolio — Cybersecurity Student, AOU Egypt" },
+      {
+        name: "description",
+        content:
+          "Portfolio of a 2nd-year Computer Science / Cybersecurity student at AOU Egypt Branch. Projects, certifications, and skills in offensive security and infrastructure hardening.",
+      },
+      { property: "og:title", content: "Portfolio — Cybersecurity Student, AOU Egypt" },
+      {
+        property: "og:description",
+        content:
+          "2nd-year CS / Cybersecurity student at AOU Egypt. Projects, certifications, and skills.",
+      },
+    ],
+  }),
+  component: Portfolio,
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
+const navItems = [
+  { id: "main", label: "01_MAIN" },
+  { id: "arsenal", label: "02_ARSENAL" },
+  { id: "projects", label: "03_PROJECTS" },
+  { id: "certifications", label: "04_CERTS" },
+  { id: "contact", label: "05_UPLINK" },
+];
+
+const skills = [
+  "Penetration Testing",
+  "Network Analysis",
+  "Linux Hardening",
+  "Python",
+  "C++",
+  "Wireshark",
+  "Burp Suite",
+  "Nmap",
+  "Cryptography",
+];
+
+const projects = [
+  {
+    name: "Aegis-Scan",
+    desc: "Automated port scanning and vulnerability reporting tool for local network audits.",
+    stack: "PY // BASH",
+    img: aegisImg,
+  },
+  {
+    name: "Cryptos-v2",
+    desc: "A custom implementation of end-to-end encryption for simple message relay systems.",
+    stack: "C++ // OPENSSL",
+    img: cryptosImg,
+  },
+];
+
+const certs = [
+  {
+    n: "01",
+    name: "CompTIA Security+",
+    desc: "Core cybersecurity knowledge across threats, attacks, and vulnerabilities.",
+    status: "TARGET: 2025",
+  },
+  {
+    n: "02",
+    name: "eJPTv2",
+    desc: "Practical junior penetration testing focusing on network and web security.",
+    status: "IN_PROGRESS",
+  },
+  {
+    n: "03",
+    name: "OSCP",
+    desc: "Offensive Security Certified Professional — hands-on penetration testing.",
+    status: "PLANNED",
+  },
+];
+
+function Portfolio() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground">
+      {/* Sidebar rail */}
+      <aside className="fixed left-0 top-0 z-50 flex h-screen w-20 flex-col items-center justify-between border-r border-border bg-background/50 py-8 backdrop-blur-xl md:w-24">
+        <div className="flex flex-col items-center gap-12">
+          <div className="flex size-8 items-center justify-center rounded-sm border border-primary/40">
+            <div className="size-2 animate-pulse bg-primary" />
+          </div>
+          <nav className="flex flex-col gap-10">
+            {navItems.map((item) => (
+              <a key={item.id} href={`#${item.id}`} className="group relative flex items-center justify-center">
+                <span className="absolute left-10 hidden whitespace-nowrap border border-border bg-surface px-2 py-1 font-mono text-[10px] text-primary opacity-0 transition-opacity group-hover:opacity-100 md:block">
+                  {item.label}
+                </span>
+                <div className="size-1.5 rounded-full bg-foreground/20 transition-all group-hover:scale-125 group-hover:bg-primary" />
+              </a>
+            ))}
+          </nav>
+        </div>
+        <div className="rotate-180 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground opacity-50 [writing-mode:vertical-lr]">
+          System_v4.2.0
+        </div>
+      </aside>
+
+      {/* Top bar */}
+      <nav className="fixed left-20 right-0 top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md md:left-24">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-8">
+          <span className="font-mono text-xs font-bold uppercase tracking-tighter text-primary">
+            Root.System
+          </span>
+          <div className="flex gap-8 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+            <span className="hidden md:inline text-primary/60">STATUS: STABLE</span>
+            <span className="hidden md:inline">LOC: EGYPT_NODE</span>
+          </div>
+        </div>
+      </nav>
+
+      <main className="px-6 pb-20 pt-40 pl-20 md:pl-24 md:px-8">
+        {/* Hero */}
+        <section id="main" className="mb-40 max-w-5xl">
+          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-primary">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+            </span>
+            Active Session: AOU Egypt Node
+          </div>
+          <h1 className="mb-8 font-mono text-6xl font-bold leading-[0.9] tracking-tight md:text-8xl">
+            Securing the <span className="text-primary">Digital</span> Frontier.
+          </h1>
+          <p className="max-w-xl text-xl leading-relaxed text-muted-foreground">
+            2nd-year Computer Science student at AOU Egypt Branch, Cybersecurity faculty.
+            Focused on offensive security, infrastructure hardening, and learning by breaking
+            things in lab environments.
+          </p>
+        </section>
+
+        {/* About / Stats */}
+        <section className="mb-40 grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-3">
+          {[
+            {
+              label: "Academic_Path",
+              h: "Year 02 / Computer Science",
+              p: "Core computational theory and systems architecture at Arab Open University, Egypt Branch.",
+              w: "45%",
+            },
+            {
+              label: "Specialization",
+              h: "Cybersecurity Faculty",
+              p: "Network defense, encryption protocols, and vulnerability analysis — applied through coursework and self-driven labs.",
+              w: "65%",
+            },
+            {
+              label: "Field_Focus",
+              h: "Threat Intelligence",
+              p: "Researching modern attack vectors and writing automation around reconnaissance and mitigation.",
+              w: "30%",
+            },
+          ].map((card) => (
+            <div
+              key={card.label}
+              className="group rounded-sm border border-border bg-surface p-8 transition-colors hover:border-primary/30"
+            >
+              <span className="mb-4 block font-mono text-xs uppercase text-primary">
+                {card.label}
+              </span>
+              <h3 className="mb-4 text-2xl font-bold">{card.h}</h3>
+              <p className="mb-6 text-sm leading-relaxed text-muted-foreground">{card.p}</p>
+              <div className="h-1 w-full bg-surface-2">
+                <div className="h-full bg-primary" style={{ width: card.w }} />
+              </div>
+            </div>
+          ))}
+        </section>
+
+        {/* Skills */}
+        <section id="arsenal" className="mb-40 max-w-7xl">
+          <div className="mb-12 flex items-baseline justify-between border-b border-border pb-6">
+            <h2 className="font-mono text-3xl font-bold">Technical_Arsenal</h2>
+            <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+              Tools / Languages
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-border bg-border sm:grid-cols-3 md:grid-cols-3">
+            {skills.map((s, i) => (
+              <div
+                key={s}
+                className="flex flex-col gap-1 bg-background p-5 transition-colors hover:bg-surface"
+              >
+                <span className="font-mono text-[10px] text-muted-foreground">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="text-sm font-semibold">{s}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Projects */}
+        <section id="projects" className="mb-40 max-w-7xl">
+          <div className="mb-12 flex items-baseline justify-between border-b border-border pb-6">
+            <h2 className="font-mono text-3xl font-bold">Project_Archives</h2>
+            <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+              Total_Entries: {String(projects.length).padStart(2, "0")}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
+            {projects.map((p) => (
+              <article key={p.name} className="group">
+                <div className="mb-6 overflow-hidden rounded-sm border border-border bg-surface">
+                  <img
+                    src={p.img}
+                    alt={`${p.name} preview`}
+                    width={1216}
+                    height={704}
+                    loading="lazy"
+                    className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h4 className="mb-2 text-xl font-bold transition-colors group-hover:text-primary">
+                      {p.name}
+                    </h4>
+                    <p className="text-sm text-muted-foreground">{p.desc}</p>
+                  </div>
+                  <span className="shrink-0 bg-surface-2 px-2 py-1 font-mono text-[10px]">
+                    {p.stack}
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Certifications */}
+        <section id="certifications" className="mb-40 max-w-7xl">
+          <div className="mb-12 flex items-baseline justify-between border-b border-border pb-6">
+            <h2 className="font-mono text-3xl font-bold">Verified_Credentials</h2>
+            <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+              Roadmap: 2024 — 2026
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {certs.map((c) => (
+              <div
+                key={c.name}
+                className="group rounded-sm border border-border bg-surface p-6 transition-colors hover:border-primary/40"
+              >
+                <div className="mb-6 flex items-start justify-between">
+                  <div className="flex size-10 items-center justify-center bg-surface-2 font-mono text-xs text-primary">
+                    {c.n}
+                  </div>
+                  <span className="font-mono text-[10px] text-muted-foreground">{c.status}</span>
+                </div>
+                <h4 className="mb-2 text-lg font-bold transition-colors group-hover:text-primary">
+                  {c.name}
+                </h4>
+                <p className="text-xs leading-relaxed text-muted-foreground">{c.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="max-w-7xl">
+          <div className="rounded-sm border border-border bg-surface p-12">
+            <h2 className="mb-6 max-w-2xl font-mono text-4xl font-bold leading-tight md:text-5xl">
+              Open the <span className="text-primary">uplink</span>.
+            </h2>
+            <p className="mb-10 max-w-xl text-base text-muted-foreground">
+              Looking for collaborators on CTFs, study groups, or security research.
+              Drop me a line.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <a
+                href="mailto:your@email.com"
+                className="inline-flex items-center gap-2 bg-primary px-6 py-3 font-mono text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                INITIATE_CONTACT →
+              </a>
+              <a
+                href="https://github.com/yourhandle"
+                className="inline-flex items-center gap-2 border border-border px-6 py-3 font-mono text-sm font-bold transition-colors hover:border-primary hover:text-primary"
+              >
+                GITHUB
+              </a>
+              <a
+                href="https://linkedin.com/in/yourhandle"
+                className="inline-flex items-center gap-2 border border-border px-6 py-3 font-mono text-sm font-bold transition-colors hover:border-primary hover:text-primary"
+              >
+                LINKEDIN
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-border pl-20 md:pl-24">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-8 py-12 md:flex-row">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+            &copy; 2026 — All connections encrypted. AOU Student Node, Egypt.
+          </p>
+          <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+            END_OF_TRANSMISSION
+          </span>
+        </div>
+      </footer>
     </div>
   );
-}
-
-function Index() {
-  return <PlaceholderIndex />;
 }
