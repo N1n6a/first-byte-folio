@@ -6,17 +6,17 @@ import cryptosImg from "@/assets/project-cryptos.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Portfolio — Cybersecurity Student, AOU Egypt" },
+      { title: "Filip Stefan — Cybersecurity Portfolio" },
       {
         name: "description",
         content:
-          "Portfolio of a 2nd-year Computer Science / Cybersecurity student at AOU Egypt Branch. Projects, certifications, and skills in offensive security and infrastructure hardening.",
+          "Portfolio of Filip Stefan, a 2nd-year Computer Science / Cybersecurity student at AOU Egypt Branch. Projects, certifications, and skills in offensive security and infrastructure hardening.",
       },
-      { property: "og:title", content: "Portfolio — Cybersecurity Student, AOU Egypt" },
+      { property: "og:title", content: "Filip Stefan — Cybersecurity Portfolio" },
       {
         property: "og:description",
         content:
-          "2nd-year CS / Cybersecurity student at AOU Egypt. Projects, certifications, and skills.",
+          "Filip Stefan — 2nd-year CS / Cybersecurity student at AOU Egypt. Projects, certifications, and skills.",
       },
     ],
   }),
@@ -130,9 +130,12 @@ function Portfolio() {
             </span>
             Active Session: AOU Egypt Node
           </div>
-          <h1 className="mb-8 font-mono text-6xl font-bold leading-[0.9] tracking-tight md:text-8xl">
+          <h1 className="mb-2 font-mono text-6xl font-bold leading-[0.9] tracking-tight md:text-8xl">
             Securing the <span className="text-primary">Digital</span> Frontier.
           </h1>
+          <p className="mb-8 font-mono text-sm uppercase tracking-widest text-primary/80">
+            Filip Stefan — AOU Egypt Node
+          </p>
           <p className="max-w-xl text-xl leading-relaxed text-muted-foreground">
             2nd-year Computer Science student at AOU Egypt Branch, Cybersecurity faculty.
             Focused on offensive security, infrastructure hardening, and learning by breaking
@@ -279,19 +282,23 @@ function Portfolio() {
             </p>
             <div className="flex flex-wrap gap-4">
               <a
-                href="mailto:your@email.com"
+                href="mailto:stefanfilip118@gmail.com"
                 className="inline-flex items-center gap-2 bg-primary px-6 py-3 font-mono text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 INITIATE_CONTACT →
               </a>
               <a
-                href="https://github.com/yourhandle"
+                href="https://github.com/N1n6a"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-border px-6 py-3 font-mono text-sm font-bold transition-colors hover:border-primary hover:text-primary"
               >
                 GITHUB
               </a>
               <a
-                href="https://linkedin.com/in/yourhandle"
+                href="https://www.linkedin.com/in/filip-stefan-76994533b"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-border px-6 py-3 font-mono text-sm font-bold transition-colors hover:border-primary hover:text-primary"
               >
                 LINKEDIN
@@ -304,7 +311,7 @@ function Portfolio() {
       <footer className="border-t border-border pl-20 md:pl-24">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-8 py-12 md:flex-row">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-            &copy; 2026 — All connections encrypted. AOU Student Node, Egypt.
+            &copy; 2026 — Filip Stefan. All connections encrypted. AOU Egypt Node.
           </p>
           <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
             END_OF_TRANSMISSION
