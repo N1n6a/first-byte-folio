@@ -6,17 +6,17 @@ import cryptosImg from "@/assets/project-cryptos.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Portfolio — Cybersecurity Student, AOU Egypt" },
+      { title: "Filip Stefan — Cybersecurity Portfolio" },
       {
         name: "description",
         content:
-          "Portfolio of a 2nd-year Computer Science / Cybersecurity student at AOU Egypt Branch. Projects, certifications, and skills in offensive security and infrastructure hardening.",
+          "Portfolio of Filip Stefan, a 2nd-year Computer Science / Cybersecurity student at AOU Egypt Branch. Projects, certifications, and skills in offensive security and infrastructure hardening.",
       },
-      { property: "og:title", content: "Portfolio — Cybersecurity Student, AOU Egypt" },
+      { property: "og:title", content: "Filip Stefan — Cybersecurity Portfolio" },
       {
         property: "og:description",
         content:
-          "2nd-year CS / Cybersecurity student at AOU Egypt. Projects, certifications, and skills.",
+          "Filip Stefan — 2nd-year CS / Cybersecurity student at AOU Egypt. Projects, certifications, and skills.",
       },
     ],
   }),
