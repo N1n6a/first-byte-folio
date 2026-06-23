@@ -32,13 +32,13 @@ const navItems = [
 ];
 
 const skills = [
-  "Penetration Testing",
+  "Threat Detection",
   "Network Analysis",
   "Linux Hardening",
   "Python",
   "C++",
   "Wireshark",
-  "Burp Suite",
+  "Incident Response",
   "Nmap",
   "Cryptography",
 ];
@@ -138,8 +138,8 @@ function Portfolio() {
           </p>
           <p className="max-w-xl text-xl leading-relaxed text-muted-foreground">
             2nd-year Computer Science student at AOU Egypt Branch, Cybersecurity faculty.
-            Focused on offensive security, infrastructure hardening, and learning by breaking
-            things in lab environments.
+            Focused on SOC operations, network defense, and building resilience through
+            monitoring, analysis, and controlled lab practice.
           </p>
         </section>
 
@@ -155,13 +155,13 @@ function Portfolio() {
             {
               label: "Specialization",
               h: "Cybersecurity Faculty",
-              p: "Network defense, encryption protocols, and vulnerability analysis — applied through coursework and self-driven labs.",
+              p: "Network defense, encryption protocols, and vulnerability analysis — applied through coursework with CCNA & CEH aligned labs.",
               w: "65%",
             },
             {
               label: "Field_Focus",
-              h: "Threat Intelligence",
-              p: "Researching modern attack vectors and writing automation around reconnaissance and mitigation.",
+              h: "Security Operations",
+              p: "Building detection logic, monitoring network traffic, and responding to incidents in simulated SOC environments.",
               w: "30%",
             },
           ].map((card) => (
