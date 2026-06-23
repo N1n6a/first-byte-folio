@@ -32,13 +32,13 @@ const navItems = [
 ];
 
 const skills = [
-  "Penetration Testing",
+  "Threat Detection",
   "Network Analysis",
   "Linux Hardening",
   "Python",
   "C++",
   "Wireshark",
-  "Burp Suite",
+  "Incident Response",
   "Nmap",
   "Cryptography",
 ];
