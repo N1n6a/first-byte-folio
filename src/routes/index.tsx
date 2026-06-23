@@ -138,8 +138,8 @@ function Portfolio() {
           </p>
           <p className="max-w-xl text-xl leading-relaxed text-muted-foreground">
             2nd-year Computer Science student at AOU Egypt Branch, Cybersecurity faculty.
-            Focused on offensive security, infrastructure hardening, and learning by breaking
-            things in lab environments.
+            Focused on SOC operations, network defense, and building resilience through
+            monitoring, analysis, and controlled lab practice.
           </p>
         </section>
 
