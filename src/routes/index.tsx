@@ -155,13 +155,13 @@ function Portfolio() {
             {
               label: "Specialization",
               h: "Cybersecurity Faculty",
-              p: "Network defense, encryption protocols, and vulnerability analysis — applied through coursework and self-driven labs.",
+              p: "Network defense, encryption protocols, and vulnerability analysis — applied through coursework with CCNA & CEH aligned labs.",
               w: "65%",
             },
             {
               label: "Field_Focus",
-              h: "Threat Intelligence",
-              p: "Researching modern attack vectors and writing automation around reconnaissance and mitigation.",
+              h: "Security Operations",
+              p: "Building detection logic, monitoring network traffic, and responding to incidents in simulated SOC environments.",
               w: "30%",
             },
           ].map((card) => (
