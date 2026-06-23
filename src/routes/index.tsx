@@ -130,9 +130,12 @@ function Portfolio() {
             </span>
             Active Session: AOU Egypt Node
           </div>
-          <h1 className="mb-8 font-mono text-6xl font-bold leading-[0.9] tracking-tight md:text-8xl">
+          <h1 className="mb-2 font-mono text-6xl font-bold leading-[0.9] tracking-tight md:text-8xl">
             Securing the <span className="text-primary">Digital</span> Frontier.
           </h1>
+          <p className="mb-8 font-mono text-sm uppercase tracking-widest text-primary/80">
+            Filip Stefan — AOU Egypt Node
+          </p>
           <p className="max-w-xl text-xl leading-relaxed text-muted-foreground">
             2nd-year Computer Science student at AOU Egypt Branch, Cybersecurity faculty.
             Focused on offensive security, infrastructure hardening, and learning by breaking
@@ -279,19 +282,23 @@ function Portfolio() {
             </p>
             <div className="flex flex-wrap gap-4">
               <a
-                href="mailto:your@email.com"
+                href="mailto:stefanfilip118@gmail.com"
                 className="inline-flex items-center gap-2 bg-primary px-6 py-3 font-mono text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 INITIATE_CONTACT →
               </a>
               <a
-                href="https://github.com/yourhandle"
+                href="https://github.com/N1n6a"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-border px-6 py-3 font-mono text-sm font-bold transition-colors hover:border-primary hover:text-primary"
               >
                 GITHUB
               </a>
               <a
-                href="https://linkedin.com/in/yourhandle"
+                href="https://www.linkedin.com/in/filip-stefan-76994533b"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-border px-6 py-3 font-mono text-sm font-bold transition-colors hover:border-primary hover:text-primary"
               >
                 LINKEDIN
