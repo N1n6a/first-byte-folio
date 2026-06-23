@@ -311,7 +311,7 @@ function Portfolio() {
       <footer className="border-t border-border pl-20 md:pl-24">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-8 py-12 md:flex-row">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-            &copy; 2026 — All connections encrypted. AOU Student Node, Egypt.
+            &copy; 2026 — Filip Stefan. All connections encrypted. AOU Egypt Node.
           </p>
           <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
             END_OF_TRANSMISSION
