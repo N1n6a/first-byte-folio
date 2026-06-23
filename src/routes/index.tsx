@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Home, Terminal, Folder, Award, Mail } from "lucide-react";
 import aegisImg from "@/assets/project-aegis.jpg";
 import cryptosImg from "@/assets/project-cryptos.jpg";
 
@@ -23,11 +24,11 @@ export const Route = createFileRoute("/")({
 });
 
 const navItems = [
-  { id: "main", label: "01_MAIN" },
-  { id: "arsenal", label: "02_ARSENAL" },
-  { id: "projects", label: "03_PROJECTS" },
-  { id: "certifications", label: "04_CERTS" },
-  { id: "contact", label: "05_UPLINK" },
+  { id: "main", label: "01_MAIN", icon: Home },
+  { id: "arsenal", label: "02_ARSENAL", icon: Terminal },
+  { id: "projects", label: "03_PROJECTS", icon: Folder },
+  { id: "certifications", label: "04_CERTS", icon: Award },
+  { id: "contact", label: "05_UPLINK", icon: Mail },
 ];
 
 const skills = [
@@ -88,14 +89,17 @@ function Portfolio() {
             <div className="size-2 animate-pulse bg-primary" />
           </div>
           <nav className="flex flex-col gap-10">
-            {navItems.map((item) => (
-              <a key={item.id} href={`#${item.id}`} className="group relative flex items-center justify-center">
-                <span className="absolute left-10 hidden whitespace-nowrap border border-border bg-surface px-2 py-1 font-mono text-[10px] text-primary opacity-0 transition-opacity group-hover:opacity-100 md:block">
-                  {item.label}
-                </span>
-                <div className="size-1.5 rounded-full bg-foreground/20 transition-all group-hover:scale-125 group-hover:bg-primary" />
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a key={item.id} href={`#${item.id}`} className="group relative flex items-center justify-center">
+                  <span className="absolute left-10 hidden whitespace-nowrap border border-border bg-surface px-2 py-1 font-mono text-[10px] text-primary opacity-0 transition-opacity group-hover:opacity-100 md:block">
+                    {item.label}
+                  </span>
+                  <Icon className="size-4 text-foreground/40 transition-all group-hover:scale-110 group-hover:text-primary" />
+                </a>
+              );
+            })}
           </nav>
         </div>
         <div className="rotate-180 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground opacity-50 [writing-mode:vertical-lr]">
