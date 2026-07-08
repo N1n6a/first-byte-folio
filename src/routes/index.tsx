@@ -262,13 +262,19 @@ function Portfolio() {
             {certs.map((c) => (
               <div
                 key={c.name}
-                className="group rounded-sm border border-border bg-surface p-6 transition-colors hover:border-primary/40"
+                className={`group rounded-sm border border-border bg-surface p-6 transition-colors hover:border-primary/40 ${c.comingSoon ? "opacity-60" : ""}`}
               >
                 <div className="mb-6 flex items-start justify-between">
                   <div className="flex size-10 items-center justify-center bg-surface-2 font-mono text-xs text-primary">
                     {c.n}
                   </div>
-                  <span className="font-mono text-[10px] text-muted-foreground">{c.status}</span>
+                  {c.comingSoon ? (
+                    <span className="bg-primary px-2 py-1 font-mono text-[10px] font-bold text-primary-foreground">
+                      COMING_SOON
+                    </span>
+                  ) : (
+                    <span className="font-mono text-[10px] text-muted-foreground">{c.status}</span>
+                  )}
                 </div>
                 <h4 className="mb-2 text-lg font-bold transition-colors group-hover:text-primary">
                   {c.name}
