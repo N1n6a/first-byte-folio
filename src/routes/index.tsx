@@ -62,21 +62,24 @@ const projects = [
 const certs = [
   {
     n: "01",
-    name: "CompTIA Security+",
-    desc: "Core cybersecurity knowledge across threats, attacks, and vulnerabilities.",
-    status: "TARGET: 2025",
+    name: "Certification Alpha",
+    desc: "Coming soon.",
+    status: "TBA",
+    comingSoon: true,
   },
   {
     n: "02",
-    name: "eJPTv2",
-    desc: "Practical junior penetration testing focusing on network and web security.",
-    status: "IN_PROGRESS",
+    name: "Certification Beta",
+    desc: "Coming soon.",
+    status: "TBA",
+    comingSoon: true,
   },
   {
     n: "03",
-    name: "OSCP",
-    desc: "Offensive Security Certified Professional — hands-on penetration testing.",
-    status: "PLANNED",
+    name: "Certification Gamma",
+    desc: "Coming soon.",
+    status: "TBA",
+    comingSoon: true,
   },
 ];
 
@@ -252,20 +255,26 @@ function Portfolio() {
           <div className="mb-12 flex items-baseline justify-between border-b border-border pb-6">
             <h2 className="font-mono text-3xl font-bold">Verified_Credentials</h2>
             <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-              Roadmap: 2024 — 2026
+              TBA
             </span>
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {certs.map((c) => (
               <div
                 key={c.name}
-                className="group rounded-sm border border-border bg-surface p-6 transition-colors hover:border-primary/40"
+                className={`group rounded-sm border border-border bg-surface p-6 transition-colors hover:border-primary/40 ${c.comingSoon ? "opacity-60" : ""}`}
               >
                 <div className="mb-6 flex items-start justify-between">
                   <div className="flex size-10 items-center justify-center bg-surface-2 font-mono text-xs text-primary">
                     {c.n}
                   </div>
-                  <span className="font-mono text-[10px] text-muted-foreground">{c.status}</span>
+                  {c.comingSoon ? (
+                    <span className="bg-primary px-2 py-1 font-mono text-[10px] font-bold text-primary-foreground">
+                      COMING_SOON
+                    </span>
+                  ) : (
+                    <span className="font-mono text-[10px] text-muted-foreground">{c.status}</span>
+                  )}
                 </div>
                 <h4 className="mb-2 text-lg font-bold transition-colors group-hover:text-primary">
                   {c.name}
