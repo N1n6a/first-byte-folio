@@ -214,9 +214,14 @@ function Portfolio() {
             </span>
           </div>
           <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
-            {projects.map((p) => (
-              <article key={p.name} className="group">
-                <div className="mb-6 overflow-hidden rounded-sm border border-border bg-surface">
+          {projects.map((p) => (
+              <article key={p.name} className={`group ${p.comingSoon ? "opacity-60" : ""}`}>
+                <div className="relative mb-6 overflow-hidden rounded-sm border border-border bg-surface">
+                  {p.comingSoon && (
+                    <span className="absolute right-3 top-3 z-10 bg-primary px-2 py-1 font-mono text-[10px] font-bold text-primary-foreground">
+                      COMING_SOON
+                    </span>
+                  )}
                   <img
                     src={p.img}
                     alt={`${p.name} preview`}
