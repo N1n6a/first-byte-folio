@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home, Terminal, Folder, Award, Mail } from "lucide-react";
-import aegisImg from "@/assets/project-aegis.jpg";
-import cryptosImg from "@/assets/project-cryptos.jpg";
+import placeholderImg from "@/assets/project-placeholder.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
