@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home, Terminal, Folder, Award, Mail } from "lucide-react";
-import aegisImg from "@/assets/project-aegis.jpg";
-import cryptosImg from "@/assets/project-cryptos.jpg";
+import placeholderImg from "@/assets/project-placeholder.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -45,16 +44,18 @@ const skills = [
 
 const projects = [
   {
-    name: "Aegis-Scan",
-    desc: "Automated port scanning and vulnerability reporting tool for local network audits.",
-    stack: "PY // BASH",
-    img: aegisImg,
+    name: "Project Alpha",
+    desc: "Coming soon. SOC lab environment for threat detection and incident response workflows.",
+    stack: "TBA // TBA",
+    img: placeholderImg,
+    comingSoon: true,
   },
   {
-    name: "Cryptos-v2",
-    desc: "A custom implementation of end-to-end encryption for simple message relay systems.",
-    stack: "C++ // OPENSSL",
-    img: cryptosImg,
+    name: "Project Beta",
+    desc: "Coming soon. Network monitoring dashboard with SIEM integration and alerting logic.",
+    stack: "TBA // TBA",
+    img: placeholderImg,
+    comingSoon: true,
   },
 ];
 
@@ -213,9 +214,14 @@ function Portfolio() {
             </span>
           </div>
           <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
-            {projects.map((p) => (
-              <article key={p.name} className="group">
-                <div className="mb-6 overflow-hidden rounded-sm border border-border bg-surface">
+          {projects.map((p) => (
+              <article key={p.name} className={`group ${p.comingSoon ? "opacity-60" : ""}`}>
+                <div className="relative mb-6 overflow-hidden rounded-sm border border-border bg-surface">
+                  {p.comingSoon && (
+                    <span className="absolute right-3 top-3 z-10 bg-primary px-2 py-1 font-mono text-[10px] font-bold text-primary-foreground">
+                      COMING_SOON
+                    </span>
+                  )}
                   <img
                     src={p.img}
                     alt={`${p.name} preview`}
