@@ -44,16 +44,18 @@ const skills = [
 
 const projects = [
   {
-    name: "Aegis-Scan",
-    desc: "Automated port scanning and vulnerability reporting tool for local network audits.",
-    stack: "PY // BASH",
-    img: aegisImg,
+    name: "Project Alpha",
+    desc: "Coming soon. SOC lab environment for threat detection and incident response workflows.",
+    stack: "TBA // TBA",
+    img: placeholderImg,
+    comingSoon: true,
   },
   {
-    name: "Cryptos-v2",
-    desc: "A custom implementation of end-to-end encryption for simple message relay systems.",
-    stack: "C++ // OPENSSL",
-    img: cryptosImg,
+    name: "Project Beta",
+    desc: "Coming soon. Network monitoring dashboard with SIEM integration and alerting logic.",
+    stack: "TBA // TBA",
+    img: placeholderImg,
+    comingSoon: true,
   },
 ];
 
