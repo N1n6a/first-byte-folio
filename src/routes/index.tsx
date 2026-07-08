@@ -62,21 +62,24 @@ const projects = [
 const certs = [
   {
     n: "01",
-    name: "CompTIA Security+",
-    desc: "Core cybersecurity knowledge across threats, attacks, and vulnerabilities.",
-    status: "TARGET: 2025",
+    name: "Certification Alpha",
+    desc: "Coming soon.",
+    status: "TBA",
+    comingSoon: true,
   },
   {
     n: "02",
-    name: "eJPTv2",
-    desc: "Practical junior penetration testing focusing on network and web security.",
-    status: "IN_PROGRESS",
+    name: "Certification Beta",
+    desc: "Coming soon.",
+    status: "TBA",
+    comingSoon: true,
   },
   {
     n: "03",
-    name: "OSCP",
-    desc: "Offensive Security Certified Professional — hands-on penetration testing.",
-    status: "PLANNED",
+    name: "Certification Gamma",
+    desc: "Coming soon.",
+    status: "TBA",
+    comingSoon: true,
   },
 ];
 
