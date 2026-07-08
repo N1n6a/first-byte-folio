@@ -255,7 +255,7 @@ function Portfolio() {
           <div className="mb-12 flex items-baseline justify-between border-b border-border pb-6">
             <h2 className="font-mono text-3xl font-bold">Verified_Credentials</h2>
             <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-              Roadmap: 2024 — 2026
+              TBA
             </span>
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
