@@ -31,15 +31,15 @@ const navItems = [
 ];
 
 const skills = [
-  "Threat Detection",
-  "Network Analysis",
-  "Linux Hardening",
-  "Python",
-  "C++",
-  "Wireshark",
-  "Incident Response",
-  "Nmap",
-  "Cryptography",
+  "Log Analysis",
+  "Phishing Analysis",
+  "SIEM Fundamentals",
+  "Firewall Basics",
+  "Windows Security",
+  "Malware Basics",
+  "Packet Analysis",
+  "Vulnerability Scanning",
+  "Access Control",
 ];
 
 const projects = [
