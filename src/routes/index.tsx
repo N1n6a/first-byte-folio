@@ -31,15 +31,15 @@ const navItems = [
 ];
 
 const skills = [
+  "HTML & CSS",
+  "Python",
   "Log Analysis",
+  "Packet Analysis",
   "Phishing Analysis",
-  "SIEM Fundamentals",
+  "SIEM Basics",
   "Firewall Basics",
   "Windows Security",
-  "Malware Basics",
-  "Packet Analysis",
   "Vulnerability Scanning",
-  "Access Control",
 ];
 
 const projects = [
