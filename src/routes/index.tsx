@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home, Terminal, Folder, Award, Mail } from "lucide-react";
 import placeholderImg from "@/assets/project-placeholder.jpg";
+import logAnalyzerImg from "@/assets/project-log-analyzer.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -44,11 +45,12 @@ const skills = [
 
 const projects = [
   {
-    name: "Project Alpha",
-    desc: "Coming soon. SOC lab environment for threat detection and incident response workflows.",
-    stack: "TBA // TBA",
-    img: placeholderImg,
-    comingSoon: true,
+    name: "Linux Log Analyzer",
+    desc: "Python CLI tool that parses Linux system and auth logs, flags failed logins and anomalies, and reports suspicious activity.",
+    stack: "PYTHON // LINUX",
+    img: logAnalyzerImg,
+    link: "https://github.com/N1n6a/linux-log-analyzer",
+    comingSoon: false,
   },
   {
     name: "Project Beta",
@@ -217,36 +219,54 @@ function Portfolio() {
             </span>
           </div>
           <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
-          {projects.map((p) => (
-              <article key={p.name} className={`group ${p.comingSoon ? "opacity-60" : ""}`}>
-                <div className="relative mb-6 overflow-hidden rounded-sm border border-border bg-surface">
-                  {p.comingSoon && (
-                    <span className="absolute right-3 top-3 z-10 bg-primary px-2 py-1 font-mono text-[10px] font-bold text-primary-foreground">
-                      COMING_SOON
-                    </span>
-                  )}
-                  <img
-                    src={p.img}
-                    alt={`${p.name} preview`}
-                    width={1216}
-                    height={704}
-                    loading="lazy"
-                    className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h4 className="mb-2 text-xl font-bold transition-colors group-hover:text-primary">
-                      {p.name}
-                    </h4>
-                    <p className="text-sm text-muted-foreground">{p.desc}</p>
+          {projects.map((p) => {
+              const Card = (
+                <>
+                  <div className="relative mb-6 overflow-hidden rounded-sm border border-border bg-surface">
+                    {p.comingSoon && (
+                      <span className="absolute right-3 top-3 z-10 bg-primary px-2 py-1 font-mono text-[10px] font-bold text-primary-foreground">
+                        COMING_SOON
+                      </span>
+                    )}
+                    <img
+                      src={p.img}
+                      alt={`${p.name} preview`}
+                      width={1216}
+                      height={704}
+                      loading="lazy"
+                      className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
                   </div>
-                  <span className="shrink-0 bg-surface-2 px-2 py-1 font-mono text-[10px]">
-                    {p.stack}
-                  </span>
-                </div>
-              </article>
-            ))}
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h4 className="mb-2 text-xl font-bold transition-colors group-hover:text-primary">
+                        {p.name}
+                      </h4>
+                      <p className="text-sm text-muted-foreground">{p.desc}</p>
+                    </div>
+                    <span className="shrink-0 bg-surface-2 px-2 py-1 font-mono text-[10px]">
+                      {p.stack}
+                    </span>
+                  </div>
+                </>
+              );
+              return (
+                <article key={p.name} className={`group ${p.comingSoon ? "opacity-60" : ""}`}>
+                  {p.link ? (
+                    <a
+                      href={p.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block"
+                    >
+                      {Card}
+                    </a>
+                  ) : (
+                    Card
+                  )}
+                </article>
+              );
+            })}
           </div>
         </section>
 
