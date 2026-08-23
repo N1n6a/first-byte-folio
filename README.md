@@ -1,13 +1,7 @@
-# AOU Cyber Portfolio
-
-Let's lock in. I wanna make my portfolio. A small introduction about myself : I'm a 2nd year student in AOU Egypt Branch, Computer science college, cyber security faculty. 
-What do you think my portfolio could look like?
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/d3ed058f-9014-403d-8973-e0bc339659e8).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
