@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Home, Terminal, Folder, Award, Mail } from "lucide-react";
 import placeholderImg from "@/assets/project-placeholder.jpg";
 import logAnalyzerImg from "@/assets/project-log-analyzer.jpg";
+import certTerminalImg from "@/assets/cert-terminal-version-control.png.asset.json";
+import certTerminalPdf from "@/assets/cert-terminal-version-control.pdf.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -61,13 +63,25 @@ const projects = [
   },
 ];
 
-const certs = [
+type Cert = {
+  n: string;
+  name: string;
+  desc: string;
+  status: string;
+  comingSoon: boolean;
+  img?: string;
+  doc?: string;
+};
+
+const certs: Cert[] = [
   {
     n: "01",
-    name: "Certification Alpha",
-    desc: "Coming soon.",
-    status: "TBA",
-    comingSoon: true,
+    name: "Terminal Version Control",
+    desc: "Git from the terminal — init, add, commit, branch, merge. Completed Sep 2026.",
+    status: "COMPLETED // SEP 2026",
+    comingSoon: false,
+    img: certTerminalImg.url,
+    doc: certTerminalPdf.url,
   },
   {
     n: "02",
@@ -84,6 +98,8 @@ const certs = [
     comingSoon: true,
   },
 ];
+
+const verifiedCerts = certs.filter((c) => !c.comingSoon).length;
 
 function Portfolio() {
   return (
@@ -275,33 +291,64 @@ function Portfolio() {
           <div className="mb-12 flex items-baseline justify-between border-b border-border pb-6">
             <h2 className="font-mono text-3xl font-bold">Verified_Credentials</h2>
             <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-              TBA
+              Verified: {String(verifiedCerts).padStart(2, "0")} /{" "}
+              {String(certs.length).padStart(2, "0")}
             </span>
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {certs.map((c) => (
-              <div
-                key={c.name}
-                className={`group rounded-sm border border-border bg-surface p-6 transition-colors hover:border-primary/40 ${c.comingSoon ? "opacity-60" : ""}`}
-              >
-                <div className="mb-6 flex items-start justify-between">
-                  <div className="flex size-10 items-center justify-center bg-surface-2 font-mono text-xs text-primary">
-                    {c.n}
-                  </div>
-                  {c.comingSoon ? (
-                    <span className="bg-primary px-2 py-1 font-mono text-[10px] font-bold text-primary-foreground">
-                      COMING_SOON
-                    </span>
-                  ) : (
-                    <span className="font-mono text-[10px] text-muted-foreground">{c.status}</span>
+            {certs.map((c) => {
+              const Card = (
+                <>
+                  {c.img && (
+                    <div className="mb-6 overflow-hidden rounded-sm border border-border bg-white">
+                      <img
+                        src={c.img}
+                        alt={`${c.name} certificate`}
+                        width={1802}
+                        height={1270}
+                        loading="lazy"
+                        className="w-full transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
                   )}
-                </div>
-                <h4 className="mb-2 text-lg font-bold transition-colors group-hover:text-primary">
-                  {c.name}
-                </h4>
-                <p className="text-xs leading-relaxed text-muted-foreground">{c.desc}</p>
-              </div>
-            ))}
+                  <div className="mb-6 flex items-start justify-between">
+                    <div className="flex size-10 items-center justify-center bg-surface-2 font-mono text-xs text-primary">
+                      {c.n}
+                    </div>
+                    {c.comingSoon ? (
+                      <span className="bg-primary px-2 py-1 font-mono text-[10px] font-bold text-primary-foreground">
+                        COMING_SOON
+                      </span>
+                    ) : (
+                      <span className="font-mono text-[10px] text-muted-foreground">{c.status}</span>
+                    )}
+                  </div>
+                  <h4 className="mb-2 text-lg font-bold transition-colors group-hover:text-primary">
+                    {c.name}
+                  </h4>
+                  <p className="text-xs leading-relaxed text-muted-foreground">{c.desc}</p>
+                </>
+              );
+              return (
+                <article
+                  key={c.name}
+                  className={`group rounded-sm border border-border bg-surface p-6 transition-colors hover:border-primary/40 ${c.comingSoon ? "opacity-60" : ""}`}
+                >
+                  {c.doc ? (
+                    <a
+                      href={c.doc}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block h-full"
+                    >
+                      {Card}
+                    </a>
+                  ) : (
+                    Card
+                  )}
+                </article>
+              );
+            })}
           </div>
         </section>
 
