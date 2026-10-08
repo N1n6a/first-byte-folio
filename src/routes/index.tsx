@@ -4,6 +4,8 @@ import placeholderImg from "@/assets/project-placeholder.jpg";
 import logAnalyzerImg from "@/assets/project-log-analyzer.jpg";
 import certTerminalImg from "@/assets/cert-terminal-version-control.png.asset.json";
 import certTerminalPdf from "@/assets/cert-terminal-version-control.pdf.asset.json";
+import certItnImg from "@/assets/cert-ccna-itn.png.asset.json";
+import certItnPdf from "@/assets/cert-ccna-itn.pdf.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -69,6 +71,8 @@ type Cert = {
   desc: string;
   status: string;
   comingSoon: boolean;
+  kind?: "badge" | "certificate";
+  issuer?: string;
   img?: string;
   doc?: string;
 };
@@ -85,10 +89,14 @@ const certs: Cert[] = [
   },
   {
     n: "02",
-    name: "Certification Beta",
-    desc: "Coming soon.",
-    status: "TBA",
-    comingSoon: true,
+    name: "CCNA: Introduction to Networks",
+    desc: "Network fundamentals — switch and router configuration, IPv4/IPv6 addressing, connectivity troubleshooting. Completed Oct 2026.",
+    status: "COMPLETED // OCT 2026",
+    comingSoon: false,
+    kind: "badge",
+    issuer: "Cisco Networking Academy",
+    img: certItnImg.url,
+    doc: certItnPdf.url,
   },
   {
     n: "03",
@@ -320,12 +328,24 @@ function Portfolio() {
                         COMING_SOON
                       </span>
                     ) : (
-                      <span className="font-mono text-[10px] text-muted-foreground">{c.status}</span>
+                      <div className="flex flex-col items-end gap-2">
+                        {c.kind === "badge" && (
+                          <span className="border border-primary/40 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-primary">
+                            BADGE
+                          </span>
+                        )}
+                        <span className="font-mono text-[10px] text-muted-foreground">{c.status}</span>
+                      </div>
                     )}
                   </div>
                   <h4 className="mb-2 text-lg font-bold transition-colors group-hover:text-primary">
                     {c.name}
                   </h4>
+                  {c.issuer && (
+                    <span className="mb-3 block font-mono text-[10px] uppercase tracking-widest text-primary/70">
+                      {c.issuer}
+                    </span>
+                  )}
                   <p className="text-xs leading-relaxed text-muted-foreground">{c.desc}</p>
                 </>
               );
