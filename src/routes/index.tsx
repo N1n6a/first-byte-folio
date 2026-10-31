@@ -5,7 +5,6 @@ import logAnalyzerImg from "@/assets/project-log-analyzer.jpg";
 import certTerminalImg from "@/assets/cert-terminal-version-control.png.asset.json";
 import certTerminalPdf from "@/assets/cert-terminal-version-control.pdf.asset.json";
 import certItnImg from "@/assets/cert-ccna-itn.png.asset.json";
-import certItnPdf from "@/assets/cert-ccna-itn.pdf.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -75,6 +74,7 @@ type Cert = {
   issuer?: string;
   img?: string;
   doc?: string;
+  link?: string;
 };
 
 const certs: Cert[] = [
@@ -96,7 +96,7 @@ const certs: Cert[] = [
     kind: "badge",
     issuer: "Cisco Networking Academy",
     img: certItnImg.url,
-    doc: certItnPdf.url,
+    link: "https://www.credly.com/badges/397e617d-dc26-43e4-8631-47df6a6c51d6/public_url",
   },
   {
     n: "03",
@@ -315,7 +315,9 @@ function Portfolio() {
                         width={1802}
                         height={1270}
                         loading="lazy"
-                        className="w-full transition-transform duration-500 group-hover:scale-105"
+                        draggable={false}
+                        onContextMenu={(e) => e.preventDefault()}
+                        className="w-full select-none transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
                   )}
@@ -349,14 +351,15 @@ function Portfolio() {
                   <p className="text-xs leading-relaxed text-muted-foreground">{c.desc}</p>
                 </>
               );
+              const href = c.link ?? c.doc;
               return (
                 <article
                   key={c.name}
                   className={`group rounded-sm border border-border bg-surface p-6 transition-colors hover:border-primary/40 ${c.comingSoon ? "opacity-60" : ""}`}
                 >
-                  {c.doc ? (
+                  {href ? (
                     <a
-                      href={c.doc}
+                      href={href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="block h-full"
