@@ -5,6 +5,9 @@ import logAnalyzerImg from "@/assets/project-log-analyzer.jpg";
 import certTerminalImg from "@/assets/cert-terminal-version-control.png.asset.json";
 import certTerminalPdf from "@/assets/cert-terminal-version-control.pdf.asset.json";
 import certItnImg from "@/assets/cert-ccna-itn.png.asset.json";
+import badgeIntroCyberImg from "@/assets/badge-intro-cybersecurity.png.asset.json";
+import badgeNetBasicsImg from "@/assets/badge-networking-basics.png.asset.json";
+import badgeNetDevicesImg from "@/assets/badge-networking-devices.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -118,14 +121,17 @@ const ciscoBadges: Badge[] = [
   {
     name: "Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy",
+    img: badgeIntroCyberImg.url,
   },
   {
     name: "Networking Basics",
     issuer: "Cisco Networking Academy",
+    img: badgeNetBasicsImg.url,
   },
   {
     name: "Networking Devices and Initial Configuration",
     issuer: "Cisco Networking Academy",
+    img: badgeNetDevicesImg.url,
   },
 ];
 
@@ -409,9 +415,22 @@ function Portfolio() {
                 const Tile = (
                   <>
                     <div className="mb-4 flex items-start justify-between">
-                      <div className="flex size-12 items-center justify-center border border-primary/30 bg-background">
-                        <Award className="size-5 text-primary" />
-                      </div>
+                      {b.img ? (
+                        <img
+                          src={b.img}
+                          alt={`${b.name} badge`}
+                          width={600}
+                          height={600}
+                          loading="lazy"
+                          draggable={false}
+                          onContextMenu={(e) => e.preventDefault()}
+                          className="size-16 select-none object-contain"
+                        />
+                      ) : (
+                        <div className="flex size-12 items-center justify-center border border-primary/30 bg-background">
+                          <Award className="size-5 text-primary" />
+                        </div>
+                      )}
                       <span className="border border-primary/40 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-primary">
                         BADGE
                       </span>
