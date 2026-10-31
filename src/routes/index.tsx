@@ -107,6 +107,28 @@ const certs: Cert[] = [
   },
 ];
 
+type Badge = {
+  name: string;
+  issuer: string;
+  img?: string;
+  credly?: string;
+};
+
+const ciscoBadges: Badge[] = [
+  {
+    name: "Introduction to Cybersecurity",
+    issuer: "Cisco Networking Academy",
+  },
+  {
+    name: "Networking Basics",
+    issuer: "Cisco Networking Academy",
+  },
+  {
+    name: "Networking Devices and Initial Configuration",
+    issuer: "Cisco Networking Academy",
+  },
+];
+
 const verifiedCerts = certs.filter((c) => !c.comingSoon).length;
 
 function Portfolio() {
@@ -372,6 +394,56 @@ function Portfolio() {
                 </article>
               );
             })}
+          </div>
+
+          {/* Digital badges shelf */}
+          <div className="mt-12">
+            <div className="mb-6 flex items-baseline justify-between border-b border-border pb-4">
+              <h3 className="font-mono text-xl font-bold">Digital_Badges</h3>
+              <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                Credly // Cisco NetAcad
+              </span>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {ciscoBadges.map((b) => {
+                const Tile = (
+                  <>
+                    <div className="mb-4 flex items-start justify-between">
+                      <div className="flex size-12 items-center justify-center border border-primary/30 bg-background">
+                        <Award className="size-5 text-primary" />
+                      </div>
+                      <span className="border border-primary/40 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-primary">
+                        BADGE
+                      </span>
+                    </div>
+                    <h5 className="text-sm font-bold leading-snug transition-colors group-hover:text-primary">
+                      {b.name}
+                    </h5>
+                    <span className="mt-2 block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                      {b.issuer}
+                    </span>
+                  </>
+                );
+                return b.credly ? (
+                  <a
+                    key={b.name}
+                    href={b.credly}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block rounded-sm border border-border bg-surface p-5 transition-colors hover:border-primary/40"
+                  >
+                    {Tile}
+                  </a>
+                ) : (
+                  <div
+                    key={b.name}
+                    className="group rounded-sm border border-border bg-surface p-5"
+                  >
+                    {Tile}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 
