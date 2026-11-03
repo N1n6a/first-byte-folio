@@ -73,14 +73,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Filip Stefan — Cybersecurity Portfolio" },
+      { name: "description", content: "Portfolio of Filip Stefan, a 2nd-year Computer Science / Cybersecurity student at AOU Egypt Branch." },
+      { property: "og:title", content: "Filip Stefan — Cybersecurity Portfolio" },
+      { property: "og:description", content: "Filip Stefan — 2nd-year CS / Cybersecurity student at AOU Egypt. Projects, certifications, and skills." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
