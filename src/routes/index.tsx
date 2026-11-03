@@ -122,16 +122,19 @@ const ciscoBadges: Badge[] = [
     name: "Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy",
     img: badgeIntroCyberImg.url,
+    credly: "https://www.credly.com/badges/275a28e5-bf69-43f1-92ea-9f234f6ade34/public_url",
   },
   {
     name: "Networking Basics",
     issuer: "Cisco Networking Academy",
     img: badgeNetBasicsImg.url,
+    credly: "https://www.credly.com/badges/dbf065b7-f8c9-471b-97ea-304429706654/public_url",
   },
   {
     name: "Networking Devices and Initial Configuration",
     issuer: "Cisco Networking Academy",
     img: badgeNetDevicesImg.url,
+    credly: "https://www.credly.com/badges/7b56b0a6-f223-4366-a149-25a4971aa4c4/public_url",
   },
 ];
 
