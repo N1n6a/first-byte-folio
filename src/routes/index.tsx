@@ -198,7 +198,7 @@ function Portfolio() {
             Filip Stefan — AOU Egypt Node
           </p>
           <p className="max-w-xl text-xl leading-relaxed text-muted-foreground">
-            2nd-year Computer Science student at AOU Egypt Branch, Cybersecurity faculty.
+            3rd-year Computer Science student at AOU Egypt Branch, Cybersecurity faculty.
             Focused on SOC operations, network defense, and building resilience through
             monitoring, analysis, and controlled lab practice.
           </p>
