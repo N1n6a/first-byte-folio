@@ -38,7 +38,7 @@ const navItems = [
 ];
 
 const skills = [
-  "HTML & CSS",
+  "SQLite",
   "Python",
   "Log Analysis",
   "Packet Analysis",
@@ -209,8 +209,8 @@ function Portfolio() {
           {[
             {
               label: "Academic_Path",
-              h: "Year 02 / Computer Science",
-              p: "Core computational theory and systems architecture at Arab Open University, Egypt Branch.",
+              h: "Year 03 / Computer Science",
+              p: "Core computational theory at Arab Open University, Egypt Branch.",
               w: "45%",
             },
             {
