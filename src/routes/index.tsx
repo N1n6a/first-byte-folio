@@ -8,6 +8,7 @@ import certItnImg from "@/assets/cert-ccna-itn.png.asset.json";
 import badgeIntroCyberImg from "@/assets/badge-intro-cybersecurity.png.asset.json";
 import badgeNetBasicsImg from "@/assets/badge-networking-basics.png.asset.json";
 import badgeNetDevicesImg from "@/assets/badge-networking-devices.png.asset.json";
+import badgeEndpointSecurityImg from "@/assets/badge-endpoint-security.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -135,6 +136,12 @@ const ciscoBadges: Badge[] = [
     issuer: "Cisco Networking Academy",
     img: badgeNetDevicesImg.url,
     credly: "https://www.credly.com/badges/7b56b0a6-f223-4366-a149-25a4971aa4c4/public_url",
+  },
+  {
+    name: "Endpoint Security",
+    issuer: "Cisco Networking Academy",
+    img: badgeEndpointSecurityImg.url,
+    credly: "https://www.credly.com/badges/59ddfe62-05b8-49aa-9552-11e3fbb221e6/public_url",
   },
 ];
 
