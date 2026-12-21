@@ -60,11 +60,13 @@ const projects = [
     comingSoon: false,
   },
   {
-    name: "Project Beta",
-    desc: "Coming soon. Network monitoring dashboard with SIEM integration and alerting logic.",
-    stack: "TBA // TBA",
+    name: "SOC-Help",
+    desc: "A resource for new SOC analysts, with practical scenarios and documentation guidance.",
+    stack: "SOC // REFERENCE",
     img: placeholderImg,
-    comingSoon: true,
+    link: "https://github.com/N1n6a/SOC-Help",
+    status: "IN_DEVELOPMENT",
+    comingSoon: false,
   },
 ];
 
@@ -285,9 +287,9 @@ function Portfolio() {
               const Card = (
                 <>
                   <div className="relative mb-6 overflow-hidden rounded-sm border border-border bg-surface">
-                    {p.comingSoon && (
+                    {(p.comingSoon || p.status) && (
                       <span className="absolute right-3 top-3 z-10 bg-primary px-2 py-1 font-mono text-[10px] font-bold text-primary-foreground">
-                        COMING_SOON
+                        {p.status ?? "COMING_SOON"}
                       </span>
                     )}
                     <img
