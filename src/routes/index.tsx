@@ -511,6 +511,14 @@ function Portfolio() {
               >
                 LINKEDIN
               </a>
+              <a
+                href="https://www.credly.com/users/filip-stefan"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-border px-6 py-3 font-mono text-sm font-bold transition-colors hover:border-primary hover:text-primary"
+              >
+                CREDLY
+              </a>
             </div>
           </div>
         </section>
