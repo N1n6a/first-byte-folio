@@ -6,8 +6,6 @@ import certTerminalImg from "@/assets/cert-terminal-version-control.png.asset.js
 import certTerminalPdf from "@/assets/cert-terminal-version-control.pdf.asset.json";
 import certItnImg from "@/assets/cert-ccna-itn.png.asset.json";
 import badgeIntroCyberImg from "@/assets/badge-intro-cybersecurity.png.asset.json";
-import badgeNetBasicsImg from "@/assets/badge-networking-basics.png.asset.json";
-import badgeNetDevicesImg from "@/assets/badge-networking-devices.png.asset.json";
 import badgeEndpointSecurityImg from "@/assets/badge-endpoint-security.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -126,18 +124,6 @@ const ciscoBadges: Badge[] = [
     issuer: "Cisco Networking Academy",
     img: badgeIntroCyberImg.url,
     credly: "https://www.credly.com/badges/275a28e5-bf69-43f1-92ea-9f234f6ade34/public_url",
-  },
-  {
-    name: "Networking Basics",
-    issuer: "Cisco Networking Academy",
-    img: badgeNetBasicsImg.url,
-    credly: "https://www.credly.com/badges/dbf065b7-f8c9-471b-97ea-304429706654/public_url",
-  },
-  {
-    name: "Networking Devices and Initial Configuration",
-    issuer: "Cisco Networking Academy",
-    img: badgeNetDevicesImg.url,
-    credly: "https://www.credly.com/badges/7b56b0a6-f223-4366-a149-25a4971aa4c4/public_url",
   },
   {
     name: "Endpoint Security",
